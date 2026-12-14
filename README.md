@@ -86,14 +86,14 @@ No finished training, proficiency scores, years of experience or project-specifi
 
 ## GitHub Pages
 
-The default local build assumes the site is mounted at the host root. The workflow builds for the actual Pages path. Only the contents of `out/` belong in the published site.
+The default local build assumes the site is mounted at the host root. The workflow can deploy the existing static files or create a new export for the configured Pages path. Only the contents of `out/` belong in the published site.
 
 ### Manual deployment
 
 1. Review the public content and all files that would be visible in a public repository. Keep the original private brief and design board outside the repository.
 2. Once approved, put the project files, including the hidden `.github/` directory, at the root of a public GitHub repository. Generated `out/` is ignored by Git because the workflow rebuilds it.
 3. Under **Settings → Pages**, select **GitHub Actions** as the source. On the default branch, open **Actions → Publish approved portfolio to GitHub Pages → Run workflow**.
-4. The workflow reads the Pages URL, derives the origin and repository path, installs the pinned dependencies, checks lint and types, then builds and publishes the static artifact. It runs only when manually started.
+4. To reuse the existing static release, check **Deploy the reviewed pages-export branch without compiling the project**. This publishes the files on `pages-export` as they are. Leave it unchecked for an intentional new export from source. The workflow checks the sitemap against the configured Pages address before uploading the artifact.
 5. Check the resulting Pages URL, both languages, catalog reloads, direct links and the fallback page. The verification job opens the deployed URL on desktop and mobile viewports using Chromium. Its logs report checks against the public site separately from the local results in `TEST_REPORT.md`.
 
 ### Local rehearsal for a repository path

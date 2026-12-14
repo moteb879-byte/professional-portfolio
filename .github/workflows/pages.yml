@@ -1,6 +1,12 @@
 name: Publish approved portfolio to GitHub Pages
 on:
   workflow_dispatch:
+    inputs:
+      use_existing_export:
+        description: Deploy the reviewed pages-export branch without compiling the project
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,28 +17,47 @@ concurrency:
 
 jobs:
   build:
+    name: Prepare Pages artifact
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - name: Check out the reviewed static files
+        if: inputs.use_existing_export
+        uses: actions/checkout@v6
+        with:
+          ref: pages-export
+          path: out
+          persist-credentials: false
+      - name: Check out source for a fresh export
+        if: ${{ !inputs.use_existing_export }}
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-node@v6
+        if: ${{ !inputs.use_existing_export }}
         with:
           node-version: 24
           cache: npm
       - uses: actions/configure-pages@v6
         id: pages
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - name: Build for the configured Pages address
+      - name: Build from source when requested
+        if: ${{ !inputs.use_existing_export }}
         env:
-          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
-          export SITE_ORIGIN="$(node -p 'new URL(process.env.PAGES_URL).origin')"
-          export NEXT_PUBLIC_BASE_PATH="$(node -p 'new URL(process.env.PAGES_URL).pathname.replace(/\/$/, "")')"
+          npm ci
+          npm run lint
+          npm run typecheck
           npm run build
+      - name: Check the export and its canonical address
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          test -s out/index.html
+          test -s out/ar/projects/index.html
+          test -s out/en/projects/index.html
+          grep -F "${PAGES_URL%/}/ar/" out/sitemap.xml
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
