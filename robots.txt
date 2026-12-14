@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moteb879-byte.github.io/professional-portfolio/sitemap.xml

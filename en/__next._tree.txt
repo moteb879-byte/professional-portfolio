@@ -1,0 +1,9 @@
+:HL["/professional-portfolio/_next/static/chunks/0gqx39hv50_q0.css","style"]
+:HL["/professional-portfolio/_next/static/media/ibm_plex_sans_arabic_arabic_400_normal.p.0a8jtlzovcn2x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/professional-portfolio/_next/static/media/ibm_plex_sans_arabic_arabic_600_normal.p.2jzf714wbn4iw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/professional-portfolio/_next/static/media/ibm_plex_sans_arabic_arabic_700_normal.p.0ej1b3dc64qt2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/professional-portfolio/_next/static/media/inter_latin_wght_normal-s.p.420__ss3dhcn3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/professional-portfolio/images/chemistry-1080.webp","image",{"imageSrcSet":"/professional-portfolio/images/chemistry-828.webp 828w, /professional-portfolio/images/chemistry-1080.webp 1080w, /professional-portfolio/images/chemistry-1536.webp 1536w","imageSizes":"(max-width: 759px) 100vw, 57vw","fetchPriority":"high"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":[]},"h":131184,"c":"$Q2"}]]
+0:{"b":"MNmlVglt_GVKySJnm_FZ-","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
